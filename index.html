@@ -1,1 +1,162 @@
-
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#091426">
+<title>AFIRA ANIMATION | AI Animation Production Studio</title>
+<style>
+:root{--bg:#081326;--panel:#101f35;--panel2:#152640;--gold:#d8b66c;--gold2:#f0d99c;--ink:#f7f4ed;--muted:#aab6c8;--line:#30425c;--ok:#79c99b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 50% -10%,#1b3150 0,#081326 48%);color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif;line-height:1.5}
+header{padding:30px 18px 24px;text-align:center;border-bottom:1px solid #8b7548;background:linear-gradient(120deg,#101f36,#07101f)}
+.brand{font-size:clamp(25px,5vw,39px);font-weight:900;letter-spacing:2px;color:var(--gold2)}.tag{font-size:11px;letter-spacing:2px;color:#d7dce5;margin-top:4px}.subtag{font-size:12px;color:var(--muted);margin-top:10px}
+.wrap{max-width:980px;margin:auto;padding:18px}.topbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:10px 0 18px}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--muted);font-size:12px}
+.progress{height:6px;background:#26364d;border-radius:20px;overflow:hidden;margin:10px 0 20px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:.25s}
+.steps{display:flex;gap:6px;overflow:auto;padding:3px 0 12px}.stepdot{white-space:nowrap;border:1px solid var(--line);border-radius:9px;padding:7px 10px;color:var(--muted);font-size:12px}.stepdot.active{background:#2b2a24;border-color:var(--gold);color:var(--gold2)}
+.card{background:linear-gradient(145deg,#12233c,#0e1b30);border:1px solid var(--line);border-radius:16px;padding:19px;margin:14px 0;box-shadow:0 12px 30px #0002}
+h1,h2,h3{line-height:1.2}h2{font-size:21px;margin:0 0 7px;color:var(--gold2)}h3{font-size:15px;margin:0 0 8px}p{margin:7px 0;color:#d2d9e4}.muted{color:var(--muted);font-size:13px}.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:700}
+label{display:block;margin:14px 0 6px;font-size:13px;color:#e9edf4;font-weight:650}
+input,select,textarea{width:100%;background:#081528;color:#fff;border:1px solid #40536f;border-radius:9px;padding:12px 13px;font:inherit;font-size:14px;outline:none}
+textarea{min-height:95px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.choice{display:flex;align-items:flex-start;gap:9px;background:#0a172a;border:1px solid var(--line);border-radius:10px;padding:11px;cursor:pointer}.choice:has(input:checked){border-color:var(--gold);background:#24291f}.choice input{width:auto;margin-top:4px;accent-color:var(--gold)}.choice strong{display:block;font-size:13px}.choice small{display:block;color:var(--muted);font-size:11px}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:9px;padding:12px 17px;background:var(--gold);color:#111b2b;font-weight:800;cursor:pointer}.btn:hover{filter:brightness(1.07)}.btn.secondary{background:#263852;color:#f1f4f8;border:1px solid #455a77}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.hint{background:#182a43;border-left:3px solid var(--gold);padding:11px 13px;border-radius:7px;color:#d7dfeb;font-size:13px;margin:12px 0}
+.recommend{border:1px dashed #a58b55;border-radius:12px;padding:13px;background:#1b2634;margin-top:12px}.recommend ul{margin:8px 0;padding-left:19px}.recommend li{margin:5px 0;font-size:13px;color:#e5eaf1}
+.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#061020;border:1px solid #344762;border-radius:10px;padding:14px;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.65;max-height:520px;overflow:auto}
+footer{text-align:center;color:#8492a7;font-size:11px;padding:28px 12px 40px}
+.hidden{display:none!important}.filepreview{max-width:180px;max-height:180px;object-fit:contain;border-radius:10px;border:1px solid var(--line);margin-top:10px}
+.notice{font-size:12px;color:#b9c6d8}.saveitem{padding:10px;border:1px solid var(--line);border-radius:9px;margin:7px 0;display:flex;gap:8px;justify-content:space-between;align-items:center}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:12px}.card{padding:15px}.btn{flex:1}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">AFIRA ANIMATION</div>
+ <div class="tag">CREATE YOUR STORY, BRING IT TO LIFE.</div>
+ <div class="subtag">AI ANIMATION PRODUCTION STUDIO</div>
+</header>
+<div class="wrap">
+ <div class="topbar"><span class="pill">Versi 1 · Prototipe produksi</span><button class="btn ghost" onclick="toggleProjects()">📁 Proyek tersimpan</button></div>
+ <section id="projectDrawer" class="card hidden">
+  <h2>Proyek tersimpan</h2><p class="muted">Proyek tersimpan di browser/perangkat ini.</p>
+  <div id="savedList"></div>
+  <button class="btn secondary" onclick="toggleProjects()">Tutup</button>
+ </section>
+ <div class="progress"><span id="progressBar"></span></div>
+ <div class="steps" id="stepNav"></div>
+ <main id="app"></main>
+</div>
+<footer>AFIRA ANIMATION · CREATE YOUR STORY, BRING IT TO LIFE.<br>© 2026 AFIRA ANIMATION. All Rights Reserved.</footer>
+<script>
+const TYPES=[
+ ["Fakta Menarik","Edukasi berbasis fakta, visualisasi, dan penjelasan yang mudah dipahami."],
+ ["Cerita Bersejarah","Rekonstruksi sejarah dengan konteks, tokoh, tempat, dan urutan peristiwa."],
+ ["Piala Dunia","Konten sepak bola, suasana pertandingan, kisah tim, dan momen olahraga."],
+ ["Horor","Cerita misteri dengan atmosfer, ketegangan bertahap, dan visual sinematik."],
+ ["Skeleton Edukasi","Karakter skeleton untuk menjelaskan ilmu, tubuh, atau topik edukasi."],
+ ["Cerita Legenda / Berita Viral","Legenda, mitos, folklor, atau topik viral dengan pemisahan yang jelas antara cerita, fakta terverifikasi, dan klaim yang belum terverifikasi."],
+ ["Tokoh Sejarah","Biografi, perjalanan hidup, kontribusi, dan konteks tokoh sejarah."],
+ ["Object Talking","Benda menjadi karakter yang berbicara, dengan kepribadian sesuai objek."],
+ ["Affiliate UGC","Konten kreator natural: hook, masalah, pengalaman/demo, manfaat terverifikasi, dan CTA."],
+ ["Berdialog","Interaksi antarkarakter dengan tujuan percakapan dan pergantian giliran yang jelas."],
+ ["Drama Series","Cerita episodik dengan konflik, perkembangan karakter, dan cliffhanger bila sesuai."],
+ ["Bernyanyi","Video musikal dengan konsep visual, performa, dan sinkronisasi gerak."],
+ ["Storybook","Cerita berbasis halaman dengan ilustrasi konsisten dan narasi ramah pembaca."],
+ ["Monolog Edukasi","Satu pembicara menyampaikan materi dengan visual pendukung."],
+ ["ASMR","Pengalaman visual dan suara yang fokus pada detail, tekstur, dan ritme tenang."],
+ ["Komedi Lokal","Humor situasional dan budaya lokal tanpa stereotip merendahkan."],
+ ["Konsep Sendiri","Alur produksi fleksibel berdasarkan arahan khusus pengguna."],
+ ["Stickman Animation","Karakter stick figure dengan siluet konsisten, pose terbaca, aksi dan staging yang jelas."],
+ ["Kacaurus Animation","Petualangan karakter Kacaurus dengan identitas desain, sifat, dunia, dan kontinuitas khusus."],
+ ["Roblox Animation","Dunia dan avatar bergaya blocky, proporsi kubus, lingkungan game-like, dan gerak yang sesuai."]
+];
+const STYLES=["3D Realistic Cinematic","Photorealistic","3D Stylized Cartoon","3D Clay Animation","Stop Motion","2D Animation","Semi-Realistic","Anime Inspired","Stickman Minimal","Stickman Cinematic","Roblox Blocky 3D","Kacaurus Character Style","Custom"];
+const state={step:0,type:TYPES[0][0],idea:"",title:"",audience:"Umum",style:"3D Realistic Cinematic",scenes:8,customScenes:8,duration:8,ratio:"9:16 Vertical",quality:"High detail, cinematic lighting",characterMode:"ai",character:"",referenceName:"",voice:"Bahasa Indonesia",voiceType:"Female",customConcept:"",story:"",tone:"",extra:"",savedId:null};
+const labels=["Jenis","Ide & Cerita","Produksi","Karakter","Storyboard","Hasil Prompt"];
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function selected(v,x){return v===x?"selected":""}
+function nav(){document.getElementById("stepNav").innerHTML=labels.map((x,i)=>`<span class="stepdot ${i===state.step?"active":""}">${i+1}. ${x}</span>`).join("");document.getElementById("progressBar").style.width=((state.step+1)/labels.length*100)+"%";}
+function recBox(title,items){return `<div class="recommend"><strong>✨ Rekomendasi ide untuk membantu Anda</strong><ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button class="btn secondary" onclick="useRecommendation('${esc(items[0]).replace(/'/g,"&#39;")}','${title}')">Gunakan rekomendasi pertama</button></div>`}
+function useRecommendation(value,field){if(field==="idea"){state.idea=value;render()}else if(field==="title"){state.title=value;render()}else if(field==="story"){state.story=value;render()}else{state.character=value;render()}}
+function recommendation(){let t=state.type;let map={
+"Affiliate UGC":["Rutinitas penggunaan produk sehari-hari dengan demonstrasi yang jujur","Masalah umum → cara penggunaan → pengalaman → ajakan melihat produk","Unboxing singkat dengan fokus pada detail produk yang benar-benar terlihat"],
+"Stickman Animation":["Stickman tersesat di kota labirin dan memecahkan teka-teki visual","Dua stickman bekerja sama menyelesaikan tantangan sederhana","Stickman belajar dari kegagalan melalui rangkaian aksi komedi"],
+"Kacaurus Animation":["Kacaurus kecil menemukan peta menuju lembah purba","Kacaurus membantu teman baru melewati hutan ajaib","Kacaurus menjelajahi gua bercahaya dan menemukan rahasia alam"],
+"Roblox Animation":["Petualangan avatar di kota blocky yang penuh misi","Persahabatan dua avatar dalam tantangan obby","Komedi kehidupan sehari-hari di dunia game blocky"],
+"Fakta Menarik":["Mengapa gurun bisa sangat dingin pada malam hari?","Hewan dengan kemampuan bertahan hidup yang luar biasa","Fenomena alam yang terlihat mustahil tetapi nyata"]
+};return map[t]||[`Petualangan singkat bertema ${t.toLowerCase()} dengan awal, konflik, dan penyelesaian yang jelas`,`Kisah persahabatan atau kerja sama dalam konsep ${t.toLowerCase()}`,`Misteri sederhana yang terungkap secara bertahap dalam ${t.toLowerCase()}`]}
+function render(){
+ nav();let app=document.getElementById("app"),html="";
+ if(state.step===0){
+ html=`<section class="card"><div class="eyebrow">Tahap 1 · Animation type</div><h2>Pilih jenis animasi</h2><p class="muted">Pilih konsep yang paling sesuai. Setiap jenis memiliki pendekatan produksi berbeda.</p><label>Jenis animasi</label><select id="type" onchange="state.type=this.value;render()">${TYPES.map(x=>`<option ${selected(state.type,x[0])}>${esc(x[0])}</option>`).join("")}</select><div class="hint" id="typeDesc">${esc(TYPES.find(x=>x[0]===state.type)[1])}</div><label>Konsep atau jenis khusus (opsional)</label><textarea id="customConcept" placeholder="Tambahkan arahan khusus untuk jenis animasi ini...">${esc(state.customConcept)}</textarea><div class="btnrow"><button class="btn" onclick="collect();state.step=1;render()">Lanjutkan →</button></div></section>`;
+ }else if(state.step===1){
+ html=`<section class="card"><div class="eyebrow">Tahap 2 · Idea & story</div><h2>Judul dan ide cerita</h2><p class="muted">Anda boleh menulis ide sendiri atau meminta rekomendasi awal.</p><label>Judul proyek</label><input id="title" value="${esc(state.title)}" placeholder="Contoh: Petualangan Kacaurus Kecil"><label>Ide atau konsep cerita</label><textarea id="idea" placeholder="Ceritakan ide Anda secara singkat...">${esc(state.idea)}</textarea><div class="grid"><div><label>Target penonton</label><select id="audience">${["Anak-anak","Remaja","Dewasa","Keluarga","Umum","Konsumen produk"].map(x=>`<option ${selected(state.audience,x)}>${x}</option>`).join("")}</select></div><div><label>Nuansa cerita</label><select id="tone">${["Inspiratif","Lucu","Misterius","Menegangkan","Hangat","Informatif","Dramatis","Tenang","Custom"].map(x=>`<option ${selected(state.tone,x)}>${x}</option>`).join("")}</select></div></div>${recBox("idea",recommendation())}<div class="btnrow"><button class="btn secondary" onclick="collect();state.step=0;render()">← Kembali</button><button class="btn" onclick="collect();if(!state.idea.trim()){alert('Isi ide atau gunakan rekomendasi terlebih dahulu.');return}state.step=2;render()">Lanjutkan →</button></div></section>`;
+ }else if(state.step===2){
+ html=`<section class="card"><div class="eyebrow">Tahap 3 · Production settings</div><h2>Gaya visual dan pengaturan produksi</h2><div class="grid"><div><label>Gaya animasi</label><select id="style">${STYLES.map(x=>`<option ${selected(state.style,x)}>${x}</option>`).join("")}</select></div><div><label>Jumlah scene</label><select id="scenes">${["5","8","10","12","15","Custom"].map(x=>`<option ${selected(String(state.scenes),x)}>${x}</option>`).join("")}</select></div></div><div id="customSceneWrap" class="${state.scenes==="Custom"?"":"hidden"}"><label>Jumlah scene khusus</label><input id="customScenes" type="number" min="1" max="50" value="${esc(state.customScenes)}"></div><div class="grid"><div><label>Durasi setiap scene</label><select id="duration"><option value="8" ${selected(state.duration,8)}>8 detik</option><option value="10" ${selected(state.duration,10)}>10 detik</option></select></div><div><label>Rasio video</label><select id="ratio">${["9:16 Vertical","16:9 Landscape","1:1 Square"].map(x=>`<option ${selected(state.ratio,x)}>${x}</option>`).join("")}</select></div></div><label>Kualitas dan arahan visual</label><input id="quality" value="${esc(state.quality)}"><label>Catatan produksi tambahan</label><textarea id="extra" placeholder="Kamera, pencahayaan, tempo, batasan, atau arahan lain...">${esc(state.extra)}</textarea><div class="btnrow"><button class="btn secondary" onclick="collect();state.step=1;render()">← Kembali</button><button class="btn" onclick="collect();state.step=3;render()">Lanjutkan →</button></div></section>`;
+ }else if(state.step===3){
+ html=`<section class="card"><div class="eyebrow">Tahap 4 · Character studio</div><h2>Pembuatan karakter</h2><p class="muted">Pilih cara menentukan karakter. Referensi gambar bersifat opsional.</p><div class="grid"><label class="choice"><input type="radio" name="cm" value="upload" ${state.characterMode==="upload"?"checked":""} onchange="state.characterMode=this.value;render()"><span><strong>Upload referensi</strong><small>Gunakan gambar karakter sendiri.</small></span></label><label class="choice"><input type="radio" name="cm" value="ai" ${state.characterMode==="ai"?"checked":""} onchange="state.characterMode=this.value;render()"><span><strong>Rekomendasi AI</strong><small>Rancang karakter dari konsep cerita.</small></span></label><label class="choice"><input type="radio" name="cm" value="skip" ${state.characterMode==="skip"?"checked":""} onchange="state.characterMode=this.value;render()"><span><strong>Lewati referensi</strong><small>Lanjutkan dengan deskripsi teks.</small></span></label></div>${state.characterMode==="upload"?`<label>Upload gambar referensi</label><input type="file" id="refImage" accept="image/*"><p class="notice">Gambar hanya dipratinjau di browser pada prototipe ini; belum dikirim ke layanan AI.</p><img id="preview" class="filepreview ${state.referenceName?"":"hidden"}" alt="Pratinjau referensi">`:""}<label>Deskripsi karakter / arahan desain</label><textarea id="character" placeholder="Nama, bentuk, warna, pakaian, sifat, ukuran, ciri khas...">${esc(state.character)}</textarea>${recBox("character",state.type==="Kacaurus Animation"?["Kacaurus kecil berwarna hijau zamrud, mata besar ekspresif, punggung dengan tonjolan khas, sifat ingin tahu dan bersahabat.","Kacaurus petualang dengan aksesori tas kecil, palet warna konsisten, bentuk kepala dan pola kulit mudah dikenali."]:state.type==="Stickman Animation"?["Stickman hitam dengan kepala bulat, anggota tubuh garis sederhana, proporsi dan ketebalan garis konsisten.","Dua stickman dengan warna pembeda yang tetap, siluet mudah dibaca, pose jelas dan ekspresif."]:["Karakter utama dengan siluet khas, palet warna terbatas, pakaian dan aksesori yang konsisten.","Buat desain karakter mudah dikenali dari depan, samping, dan belakang."])}<div class="hint">Output tahap ini akan membuat Character Sheet Prompt berbahasa Inggris dan instruksi Character Reference Lock. Pembuatan gambar aktual memerlukan generator gambar yang terhubung.</div><div class="btnrow"><button class="btn secondary" onclick="collect();state.step=2;render()">← Kembali</button><button class="btn" onclick="collect();state.step=4;render()">Lanjutkan →</button></div></section>`;
+ }else if(state.step===4){
+ html=`<section class="card"><div class="eyebrow">Tahap 5 · Storyboard</div><h2>Pengembangan storyboard</h2><p class="muted">Tulis alur yang Anda inginkan. Jika kosong, sistem prototipe akan menyusun kerangka adegan berdasarkan konsep terpilih.</p><label>Alur cerita / lesson / pesan utama</label><textarea id="story" placeholder="Tuliskan urutan kejadian, pelajaran, atau pesan utama...">${esc(state.story)}</textarea><label>Catatan khusus untuk setiap scene</label><textarea id="sceneNotes" placeholder="Misalnya: scene pembuka harus langsung menarik perhatian...">${esc(state.sceneNotes||"")}</textarea>${recBox("story",recommendation().map((x,i)=>`Scene ${i+1}: ${x}`))}<div class="hint">Sistem akan membedakan struktur Affiliate UGC, Stickman, Kacaurus, Roblox, edukasi, horor, dan format lain. Pada versi ini, hasilnya berbasis aturan template; AI kontekstual akan diaktifkan setelah integrasi API.</div><div class="btnrow"><button class="btn secondary" onclick="collect();state.step=3;render()">← Kembali</button><button class="btn" onclick="collect();state.step=5;generateOutput();render()">Buat hasil prompt →</button></div></section>`;
+ }else{
+ let full=buildPrompts();html=`<section class="card"><div class="eyebrow">Tahap 6 · Production output</div><h2>Hasil produksi AFIRA ANIMATION</h2><p class="muted">Prompt visual dibuat dalam bahasa Inggris. Pilih paket lengkap atau ringkas.</p><div class="btnrow"><button class="btn" onclick="showOutput('full')">Paket lengkap</button><button class="btn secondary" onclick="showOutput('quick')">Paket ringkas</button><button class="btn ghost" onclick="copyCurrent()">Salin hasil</button></div><div id="result" class="output"></div><div class="btnrow"><button class="btn secondary" onclick="state.step=4;render()">← Edit storyboard</button><button class="btn" onclick="saveProject()">💾 Simpan proyek</button><button class="btn ghost" onclick="downloadText()">Unduh .txt</button></div><p class="notice">Hasil ini adalah draft prompt berbasis template, bukan hasil generasi AI langsung. Periksa fakta, detail produk, dan kontinuitas sebelum produksi.</p></section>`;
+ }
+ app.innerHTML=html;
+ if(state.step===0){document.getElementById("type").addEventListener("change",e=>{state.type=e.target.value;document.getElementById("typeDesc").textContent=TYPES.find(x=>x[0]===state.type)[1]})}
+ if(state.step===2){document.getElementById("scenes").addEventListener("change",e=>{document.getElementById("customSceneWrap").classList.toggle("hidden",e.target.value!=="Custom")})}
+ if(state.step===3 && state.characterMode==="upload"){let f=document.getElementById("refImage");if(f)f.addEventListener("change",e=>{let file=e.target.files[0];if(file){state.referenceName=file.name;let img=document.getElementById("preview");img.src=URL.createObjectURL(file);img.classList.remove("hidden")}})}
+ if(state.step===5)showOutput("full");
+}
+function collect(){
+ const ids=["type","customConcept","title","idea","audience","tone","style","scenes","customScenes","duration","ratio","quality","extra","character","story","sceneNotes"];
+ ids.forEach(id=>{let el=document.getElementById(id);if(el){let v=el.value;if(id==="scenes")state.scenes=v==="Custom"?"Custom":Number(v);else if(id==="customScenes")state.customScenes=Math.max(1,Math.min(50,Number(v)||8));else if(id==="duration")state.duration=Number(v);else state[id]=v}});
+ let cm=document.querySelector('input[name="cm"]:checked');if(cm)state.characterMode=cm.value;
+}
+function productionLogic(){
+ const t=state.type;
+ if(t==="Affiliate UGC")return "UGC structure: immediate relatable hook, clearly show the product, demonstrate only actions supported by the supplied product information, describe verified benefits without inventing claims, natural creator delivery, and a clear but non-pushy call to action. Keep the product appearance accurate.";
+ if(t==="Stickman Animation")return "Stickman-specific direction: preserve the same simple stick-figure design, head size, line thickness, limb proportions and color coding. Use readable silhouettes, clear pose-to-pose action, uncluttered staging, expressive body language and physically coherent motion.";
+ if(t==="Kacaurus Animation")return "Kacaurus-specific direction: preserve the established Kacaurus character identity, species-inspired features, head and body proportions, color palette, surface details and signature traits. Build a coherent character-led adventure world. Do not redesign Kacaurus between scenes.";
+ if(t==="Roblox Animation")return "Roblox-inspired direction: maintain blocky avatar proportions, recognizable geometric forms, consistent avatar outfit and accessories, game-like environment, readable gameplay-inspired staging and coherent movement.";
+ if(t==="Horor")return "Horror direction: establish location and mood, use controlled suspense, visual clues, restrained reveal, atmospheric lighting and continuity. Avoid random unrelated scares.";
+ if(t==="Fakta Menarik"||t==="Skeleton Edukasi"||t==="Monolog Edukasi")return "Educational direction: communicate one clear learning point per scene, use accurate visual analogies, readable demonstrations and a logical progression. Do not invent factual claims; flag details requiring verification.";
+ if(t==="Storybook")return "Storybook direction: organize the narrative page by page, use a clear visual focal point, maintain illustration continuity, and keep narration suitable for the intended audience.";
+ if(t==="Object Talking")return "Object-talking direction: give the selected object a consistent face placement, material, scale and personality; keep its physical identity recognizable while animating speech and gestures.";
+ if(t==="ASMR")return "ASMR direction: prioritize close-up texture, deliberate movement, quiet composition, synchronized tactile sound cues and calm pacing.";
+ if(t==="Drama Series")return "Drama-series direction: preserve character motivations, relationships, emotional progression, cause-and-effect and episode continuity.";
+ if(t==="Berdialog")return "Dialogue direction: clearly identify each speaker, alternate speaking turns, coordinate mouth movement with the active speaker and maintain reaction shots.";
+ if(t==="Bernyanyi")return "Music-video direction: coordinate performance gestures and visual rhythm with the musical beat; maintain performer and scene continuity.";
+ if(t==="Komedi Lokal")return "Local comedy direction: build a clear setup, visual or verbal payoff and culturally understandable context; avoid insulting stereotypes.";
+ return "Concept-led direction: follow the user's supplied creative brief, preserve visual continuity and ensure each scene advances the intended concept.";
+}
+function buildPrompts(){
+ let count=state.scenes==="Custom"?state.customScenes:Number(state.scenes),logic=productionLogic();
+ let title=state.title||state.idea.slice(0,60),char=state.character||"Create a visually distinctive main character appropriate to the selected animation concept.";
+ let out=`AFIRA ANIMATION — COMPLETE PRODUCTION PACKAGE\nPROJECT: ${title}\nANIMATION TYPE: ${state.type}\nAUDIENCE: ${state.audience}\nVISUAL STYLE: ${state.style}\nSCENES: ${count}\nDURATION PER SCENE: ${state.duration} seconds\nASPECT RATIO: ${state.ratio}\n\nCORE IDEA:\n${state.idea}\n\nPRODUCTION RULES:\n${logic}\n\nCHARACTER IDENTITY:\n${char}\n\nCHARACTER SHEET PROMPT (ENGLISH):\nCreate a professional animation character reference sheet for the described character. Show front view, side view, back view, three-quarter view, and a range of clear facial expressions. Keep proportions, silhouette, colors, clothing, accessories and identifying details identical across views. Use a clean neutral background, even studio lighting, full-body framing, clear separation between views, production-ready model-sheet presentation. Character description: ${char}\n\nCHARACTER REFERENCE LOCK (ENGLISH):\nUse the supplied character reference as the single source of truth. Preserve face, silhouette, proportions, colors, costume, accessories, materials and signature details in every scene. Do not redesign, age, recolor or replace the character.\n\nSTORYBOARD AND SCENE PROMPTS\n`;
+ for(let i=1;i<=count;i++){
+  let beat=i===1?"Establish the setting and introduce the main subject with an engaging visual hook.":i===count?"Deliver a satisfying conclusion that resolves the main idea and leaves a clear final image.":`Advance the story with a distinct action or information beat that follows naturally from scene ${i-1}.`;
+  let special=state.type==="Affiliate UGC"?(i===1?"Open with a natural creator hook and show the product clearly.":i===count?"End with a friendly, transparent call to action.":"Show a genuine product-use moment or supporting detail; do not invent product claims."):state.type==="Stickman Animation"?"Show a readable stickman pose, clear action silhouette and simple background staging.":state.type==="Kacaurus Animation"?"Show Kacaurus performing a story-relevant action while preserving the exact character model and signature features.":state.type==="Roblox Animation"?"Show blocky avatars and geometric game-world elements with consistent outfits and proportions.":beat;
+  out+=`\nSCENE ${i} — ${state.duration}s\nSTORY BEAT:\n${special} ${beat}\n`;
+  out+=`TEXT-TO-IMAGE PROMPT (ENGLISH):\n${state.style} animation, ${state.idea}. ${special} ${char} Consistent character identity, carefully designed environment, clear subject and action, expressive readable composition, cinematic lighting, detailed materials appropriate to the selected style, professional visual storytelling, ${state.ratio}, high visual clarity. Scene ${i} of ${count}.\n`;
+  out+=`IMAGE-TO-VIDEO PROMPT (ENGLISH):\nAnimate this scene for exactly ${state.duration} seconds. Preserve the source image composition and all character identity details. Show one clear primary action with natural anticipation, movement and settling. Add subtle secondary environmental motion, coherent body mechanics, stable object interactions, controlled camera movement and consistent lighting. Avoid morphing, identity drift, extra limbs, flicker, abrupt transitions or unintended scene changes. ${logic}\n`;
+  out+=`NARRATION / DIALOGUE:\n${state.voice==="None"?"No narration. Use visual storytelling and appropriate sound design.":`Write concise ${state.voice} narration or dialogue for this scene. Match the action and audience (${state.audience}); do not repeat information from previous scenes.`}\n`;
+  out+=`SOUND DESIGN:\nSuggest one suitable ambient layer and one scene-specific sound cue. ${state.type==="ASMR"?"Prioritize close, detailed, soft sounds.":"Keep sound effects supportive and not distracting."}\n`;
+  out+="------------------------------------------------------------\n";
+ }
+ out+=`\nGLOBAL NEGATIVE / CONSISTENCY PROMPT (ENGLISH):\nNo inconsistent character design, no changing costume or color palette, no random extra characters, no duplicated objects, no malformed anatomy, no flickering, no unreadable text, no unrelated visual elements, no sudden style changes. Maintain continuity across all scenes.\n\nCAPTION DRAFT:\nCreate a concise caption in ${state.voice} that accurately reflects the finished animation. Do not add unsupported claims.\n\nHASHTAGS:\nSuggest relevant, non-misleading hashtags based on ${state.type} and the actual story.\n\nCUSTOM PRODUCTION NOTES:\n${state.extra||"None supplied."}\n`;
+ return out;
+}
+let currentOutput="";
+function generateOutput(){currentOutput=buildPrompts()}
+function showOutput(mode){if(!currentOutput)currentOutput=buildPrompts();let el=document.getElementById("result");if(!el)return;if(mode==="full")el.textContent=currentOutput;else el.textContent=`AFIRA ANIMATION — QUICK COPY\nPROJECT: ${state.title||state.idea}\nTYPE: ${state.type}\nSTYLE: ${state.style}\nSCENES: ${state.scenes==="Custom"?state.customScenes:state.scenes} × ${state.duration}s\nRATIO: ${state.ratio}\n\nCORE IDEA:\n${state.idea}\n\nPRODUCTION DIRECTION:\n${productionLogic()}\n\nCHARACTER:\n${state.character||"AI-recommended character based on the story."}\n\nUse the complete package for individual scene prompts and storyboard.`;currentOutput=el.textContent}
+function copyCurrent(){let txt=document.getElementById("result")?.textContent||currentOutput;navigator.clipboard?.writeText(txt).then(()=>alert("Hasil berhasil disalin.")).catch(()=>alert("Salin teks hasil secara manual."))}
+function downloadText(){let blob=new Blob([document.getElementById("result")?.textContent||currentOutput],{type:"text/plain;charset=utf-8"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="afira-animation-prompts.txt";a.click();URL.revokeObjectURL(a.href)}
+function saveProject(){collect();let projects=JSON.parse(localStorage.getItem("afiraProjects")||"[]");let p={id:Date.now(),name:state.title||state.idea.slice(0,45)||"Proyek AFIRA",state:{...state},saved:new Date().toLocaleString("id-ID")};projects.unshift(p);localStorage.setItem("afiraProjects",JSON.stringify(projects.slice(0,30)));alert("Proyek disimpan di browser ini.");}
+function toggleProjects(){let d=document.getElementById("projectDrawer");d.classList.toggle("hidden");if(!d.classList.contains("hidden"))renderSaved()}
+function renderSaved(){let p=JSON.parse(localStorage.getItem("afiraProjects")||"[]");document.getElementById("savedList").innerHTML=p.length?p.map(x=>`<div class="saveitem"><div><strong>${esc(x.name)}</strong><div class="muted">${esc(x.saved)}</div></div><div><button class="btn secondary" onclick="loadProject(${x.id})">Buka</button> <button class="btn ghost" onclick="deleteProject(${x.id})">Hapus</button></div></div>`).join(""):"<p class='muted'>Belum ada proyek tersimpan.</p>"}
+function loadProject(id){let p=JSON.parse(localStorage.getItem("afiraProjects")||"[]").find(x=>x.id===id);if(p){Object.assign(state,p.state);state.step=0;currentOutput=buildPrompts();document.getElementById("projectDrawer").classList.add("hidden");render();alert("Proyek berhasil dibuka.");}}
+function deleteProject(id){let p=JSON.parse(localStorage.getItem("afiraProjects")||"[]").filter(x=>x.id!==id);localStorage.setItem("afiraProjects",JSON.stringify(p));renderSaved()}
+render();
+</script>
+</body>
+</html>
